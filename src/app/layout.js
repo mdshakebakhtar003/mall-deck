@@ -11,6 +11,13 @@ export const metadata = {
   description: "A cloud-based immersion framework for the ultimate commercial real estate presentation.",
 };
 
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
+};
+
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${inter.variable}`}>

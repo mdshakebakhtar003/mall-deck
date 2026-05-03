@@ -12,7 +12,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  visibility: hidden; /* Handled by GSAP autoAlpha */
+  visibility: hidden;
   opacity: 0;
 }
 
@@ -31,13 +31,13 @@
 
 .closeBtn {
   position: absolute;
-  top: 2rem;
-  right: 4rem;
-  font-size: 3rem;
+  top: 1.5rem;
+  right: 2rem;
+  font-size: 2.5rem;
   color: var(--text-secondary);
   transition: color 0.3s ease, transform 0.3s ease;
   z-index: 510;
-  padding: 1rem;
+  padding: 0.75rem;
 }
 
 .closeBtn:hover {
@@ -52,12 +52,14 @@
   color: var(--text-primary);
   visibility: hidden;
   opacity: 0;
+  overflow-y: auto;
+  max-height: 100vh;
 }
 
 .subContent h2 {
-  font-size: 4rem;
+  font-size: clamp(1.8rem, 4vw, 4rem);
   color: var(--accent);
-  margin-bottom: 3rem;
+  margin-bottom: 2rem;
   border-bottom: 1px solid rgba(212, 175, 55, 0.3);
   padding-bottom: 1rem;
 }
@@ -65,36 +67,33 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 3rem;
-  perspective: 1500px;
+  gap: 2rem;
 }
 
 .card, .listItem, .venueItem {
   background: rgba(255, 255, 255, 0.03);
-  padding: 2.5rem;
+  padding: 2rem;
   border: 1px solid rgba(255, 255, 255, 0.05);
   border-radius: 4px;
   position: relative;
-  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.3s ease, box-shadow 0.5s ease;
-  transform-style: preserve-3d;
+  transition: transform 0.3s ease, border-color 0.3s ease;
 }
 
 .card:hover, .listItem:hover, .venueItem:hover {
-  transform: translateY(-15px) rotateX(10deg) rotateY(-5deg) scale(1.05);
+  transform: translateY(-8px);
   border-color: var(--accent);
-  box-shadow: -20px 30px 50px rgba(0, 0, 0, 0.8);
-  z-index: 10;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
 }
 
 .card h3, .listItem h3, .venueItem h3 {
-  font-size: 1.5rem;
+  font-size: clamp(1rem, 2vw, 1.5rem);
   color: var(--text-primary);
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
   font-weight: 400;
 }
 
 .card p, .listItem p, .venueItem p {
-  font-size: 1.1rem;
+  font-size: clamp(0.85rem, 1.5vw, 1.1rem);
   color: var(--text-secondary);
   line-height: 1.6;
 }
@@ -102,22 +101,21 @@
 .list {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
-  perspective: 1500px;
+  gap: 1.5rem;
 }
 
 .splitView {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 3rem;
+  gap: 2rem;
 }
 
 .cta {
-  margin-top: 4rem;
-  padding: 1rem 3rem;
+  margin-top: 3rem;
+  padding: 0.85rem 2.5rem;
   background-color: var(--accent);
   color: var(--bg-primary);
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   font-weight: 600;
   border-radius: 2px;
   text-transform: uppercase;
@@ -130,22 +128,65 @@
   transform: scale(1.05);
 }
 
+/* ====================== */
+/* TABLET — max-width 1024px */
+/* ====================== */
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .contentContainer {
+    padding: 2rem 2.5rem;
+  }
+}
+
+/* ====================== */
+/* MOBILE — max-width 768px */
+/* ====================== */
 @media (max-width: 768px) {
   .grid, .splitView {
     grid-template-columns: 1fr;
+    gap: 1.2rem;
   }
-  
-  .subContent h2 {
-    font-size: 2.5rem;
-  }
-  
-  .closeBtn {
-    top: 1rem;
-    right: 1.5rem;
-    font-size: 2.5rem;
-  }
-  
+
   .contentContainer {
-    padding: 2rem 1.5rem;
+    padding: 1.5rem 1.2rem;
+    padding-top: 4rem;
+  }
+
+  .subContent h2 {
+    margin-bottom: 1.5rem;
+  }
+
+  .closeBtn {
+    top: 0.75rem;
+    right: 1rem;
+    font-size: 2rem;
+    padding: 0.5rem;
+  }
+
+  .card, .listItem, .venueItem {
+    padding: 1.5rem 1.2rem;
+  }
+
+  .cta {
+    width: 100%;
+    text-align: center;
+    margin-top: 2rem;
+  }
+}
+
+/* ====================== */
+/* SMALL PHONE — max-width 480px */
+/* ====================== */
+@media (max-width: 480px) {
+  .contentContainer {
+    padding: 1rem;
+    padding-top: 3.5rem;
+  }
+
+  .grid {
+    gap: 1rem;
   }
 }

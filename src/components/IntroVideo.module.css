@@ -36,7 +36,7 @@
 }
 
 .branding h1 {
-  font-size: 3rem;
+  font-size: clamp(1.8rem, 5vw, 3rem);
   color: var(--text-primary);
   text-shadow: 0 4px 12px rgba(0,0,0,0.5);
 }
@@ -44,19 +44,20 @@
 .buttonGroup {
   display: flex;
   justify-content: flex-end;
-  gap: 2rem;
+  gap: 1.5rem;
+  flex-wrap: wrap;
 }
 
 .controlButton {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  padding: 1rem 2rem;
+  padding: 0.85rem 1.75rem;
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 4px;
   background: rgba(0, 0, 0, 0.4);
   color: var(--text-primary);
-  font-size: 1rem;
+  font-size: clamp(0.85rem, 1.5vw, 1rem);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   transition: all 0.3s ease;
@@ -70,22 +71,40 @@
   transform: translateY(-2px);
 }
 
+/* ====================== */
+/* TABLET — max-width 1024px */
+/* ====================== */
+@media (max-width: 1024px) {
+  .controlsOverlay {
+    padding: 3rem;
+  }
+}
+
+/* ====================== */
+/* MOBILE — max-width 768px */
+/* ====================== */
 @media (max-width: 768px) {
   .controlsOverlay {
-    padding: 2rem;
+    padding: 2rem 1.5rem;
   }
-  
-  .branding h1 {
-    font-size: 2rem;
-  }
-  
+
   .buttonGroup {
     flex-direction: column;
-    align-items: center;
+    align-items: stretch;
+    gap: 1rem;
   }
-  
+
   .controlButton {
     width: 100%;
     justify-content: center;
+  }
+}
+
+/* ====================== */
+/* SMALL PHONE — max-width 480px */
+/* ====================== */
+@media (max-width: 480px) {
+  .controlsOverlay {
+    padding: 1.5rem 1rem;
   }
 }

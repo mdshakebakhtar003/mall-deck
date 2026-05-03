@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import TopNavigation from './TopNavigation';
 import SubmoduleOverlay from './SubmoduleOverlay';
@@ -9,6 +9,8 @@ import styles from './Digideck.module.css';
 export default function Digideck() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [activeSubmodule, setActiveSubmodule] = useState(null);
+  const touchStartX = useRef(null);
+  const touchStartY = useRef(null);
 
   // Handle scroll wheel
   useEffect(() => {
@@ -32,8 +34,34 @@ export default function Digideck() {
     return () => window.removeEventListener('wheel', debouncedWheel);
   }, [activeSubmodule]);
 
+  // Touch handlers for mobile swipe
+  const handleTouchStart = (e) => {
+    touchStartX.current = e.touches[0].clientX;
+    touchStartY.current = e.touches[0].clientY;
+  };
+
+  const handleTouchEnd = (e) => {
+    if (touchStartX.current === null || activeSubmodule) return;
+    const deltaX = touchStartX.current - e.changedTouches[0].clientX;
+    const deltaY = Math.abs(touchStartY.current - e.changedTouches[0].clientY);
+    // Only trigger if horizontal swipe is dominant
+    if (Math.abs(deltaX) > 50 && Math.abs(deltaX) > deltaY) {
+      if (deltaX > 0) {
+        setCurrentSlide(prev => Math.min(prev + 1, 14));
+      } else {
+        setCurrentSlide(prev => Math.max(prev - 1, 0));
+      }
+    }
+    touchStartX.current = null;
+  };
+
   return (
-    <div className={styles.deckContainer} style={{ overflow: 'hidden' }}>
+    <div 
+      className={styles.deckContainer} 
+      style={{ overflow: 'hidden' }}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+    >
       <SubmoduleOverlay 
         activeSubmodule={activeSubmodule} 
         onClose={() => setActiveSubmodule(null)} 

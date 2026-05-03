@@ -14,7 +14,7 @@
   position: absolute;
   inset: 0;
   background: linear-gradient(135deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.3) 100%);
-  z-index: -3; /* behind content but above video */
+  z-index: -3;
 }
 
 .slidesWrapper {
@@ -109,13 +109,14 @@
 }
 
 .content h2 {
-  font-size: 4rem;
+  font-size: clamp(2rem, 5vw, 4rem);
   margin-bottom: 1rem;
   text-shadow: 0 4px 20px rgba(0,0,0,0.8);
+  line-height: 1.2;
 }
 
 .content p {
-  font-size: 1.5rem;
+  font-size: clamp(1rem, 2vw, 1.5rem);
   color: var(--text-secondary);
   font-weight: 300;
 }
@@ -150,7 +151,7 @@
 }
 
 .dataContent h2 {
-  font-size: 3.5rem;
+  font-size: clamp(1.8rem, 4vw, 3.5rem);
   margin-bottom: 1rem;
   color: var(--accent);
 }
@@ -160,30 +161,31 @@
   gap: 3rem;
   margin-top: 3rem;
   margin-bottom: 3rem;
+  flex-wrap: wrap;
 }
 
 .stat h3 {
-  font-size: 3rem;
+  font-size: clamp(1.8rem, 4vw, 3rem);
   font-weight: 600;
   color: var(--text-primary);
   margin-bottom: 0.5rem;
 }
 
 .stat span {
-  font-size: 1rem;
+  font-size: clamp(0.8rem, 1.5vw, 1rem);
   color: var(--text-secondary);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
 
 .advantageBox {
-  padding: 2rem;
+  padding: 1.5rem 2rem;
   border-left: 4px solid var(--accent);
   background: rgba(255,255,255,0.03);
 }
 
 .advantageBox h3 {
-  font-size: 1.8rem;
+  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
   color: var(--accent);
   margin-bottom: 0.5rem;
 }
@@ -215,14 +217,17 @@
 .cardsContainer {
   display: flex;
   gap: 2rem;
-  margin-top: 4rem;
+  margin-top: 3rem;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
 .card {
   flex: 1;
+  min-width: 220px;
   background: rgba(0,0,0,0.5);
   backdrop-filter: blur(10px);
-  padding: 3rem 2rem;
+  padding: 2rem 1.5rem;
   border: 1px solid rgba(255,255,255,0.1);
   border-radius: 8px;
   transition: transform 0.3s ease;
@@ -234,13 +239,13 @@
 }
 
 .card h3 {
-  font-size: 1.5rem;
+  font-size: clamp(1rem, 2vw, 1.5rem);
   color: var(--text-primary);
   margin-bottom: 1rem;
 }
 
 .card p {
-  font-size: 1rem;
+  font-size: clamp(0.85rem, 1.5vw, 1rem);
 }
 
 /* Module 5: Dining */
@@ -255,21 +260,6 @@
   inset: 0;
   background: rgba(0,0,0,0.6);
   z-index: -1;
-}
-
-@media (max-width: 768px) {
-  .content h2 {
-    font-size: 2.5rem;
-  }
-  
-  .statBox {
-    flex-direction: column;
-    gap: 1.5rem;
-  }
-  
-  .cardsContainer {
-    flex-direction: column;
-  }
 }
 
 /* Module 6: Events */
@@ -338,26 +328,26 @@
 }
 
 .splitLeft h2 {
-  font-size: 3.5rem;
+  font-size: clamp(1.8rem, 3.5vw, 3.5rem);
   color: var(--accent);
   margin-bottom: 1.5rem;
 }
 
 .splitLeft p {
-  font-size: 1.5rem;
+  font-size: clamp(1rem, 2vw, 1.5rem);
   color: var(--text-secondary);
   margin-bottom: 2rem;
 }
 
 .featureList {
   list-style: none;
-  font-size: 1.2rem;
+  font-size: clamp(0.9rem, 1.5vw, 1.2rem);
   line-height: 2;
   color: var(--text-primary);
 }
 
 .featureList li {
-  margin-bottom: 1rem;
+  margin-bottom: 0.5rem;
 }
 
 .featureList strong {
@@ -367,17 +357,17 @@
 .highlightBox {
   background: rgba(212, 175, 55, 0.1);
   border-left: 4px solid var(--accent);
-  padding: 3rem;
+  padding: 2rem;
 }
 
 .highlightBox h3 {
-  font-size: 2rem;
+  font-size: clamp(1.2rem, 2.5vw, 2rem);
   color: var(--accent);
   margin-bottom: 1rem;
 }
 
 .highlightBox p {
-  font-size: 1.2rem;
+  font-size: clamp(0.9rem, 1.5vw, 1.2rem);
   line-height: 1.6;
 }
 
@@ -426,15 +416,16 @@
 /* Buttons */
 .btnGroup {
   display: flex;
-  gap: 2rem;
+  gap: 1.5rem;
   justify-content: center;
+  flex-wrap: wrap;
 }
 
 .ctaButton {
-  padding: 1rem 3rem;
+  padding: 0.85rem 2rem;
   background-color: var(--accent);
   color: var(--bg-primary);
-  font-size: 1.2rem;
+  font-size: clamp(0.85rem, 1.5vw, 1.2rem);
   font-weight: 600;
   border-radius: 2px;
   text-transform: uppercase;
@@ -447,12 +438,103 @@
   transform: scale(1.05);
 }
 
+/* ====================== */
+/* TABLET — max-width 1024px */
+/* ====================== */
+@media (max-width: 1024px) {
+  .splitSlide {
+    padding: 3rem 2rem;
+  }
+
+  .statBox {
+    gap: 2rem;
+  }
+
+  .cardsContainer {
+    gap: 1.5rem;
+  }
+
+  .card {
+    padding: 1.5rem 1rem;
+  }
+}
+
+/* ====================== */
+/* MOBILE — max-width 768px */
+/* ====================== */
 @media (max-width: 768px) {
+  .content {
+    padding: 0 1.2rem;
+  }
+
   .splitSlide {
     flex-direction: column !important;
-    padding: 2rem;
+    padding: 1.5rem 1rem;
+    overflow-y: auto;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding-top: 90px; /* leave room for nav bar */
   }
+
+  .splitLeft, .splitRight {
+    padding: 0.75rem 0;
+    width: 100%;
+  }
+
+  .highlightBox {
+    padding: 1.5rem;
+  }
+
+  .statBox {
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .cardsContainer {
+    flex-direction: column;
+    margin-top: 1.5rem;
+    gap: 1rem;
+  }
+
+  .card {
+    min-width: unset;
+    padding: 1.2rem 1rem;
+  }
+
+  .dataGrid {
+    padding: 1.2rem;
+    padding-top: 80px;
+  }
+
+  .advantageBox {
+    padding: 1rem 1.2rem;
+  }
+
   .btnGroup {
     flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .ctaButton {
+    width: 100%;
+    max-width: 280px;
+    text-align: center;
+  }
+}
+
+/* ====================== */
+/* SMALL PHONE — max-width 480px */
+/* ====================== */
+@media (max-width: 480px) {
+  .splitSlide {
+    padding: 1rem;
+    padding-top: 80px;
+  }
+
+  .featureList {
+    line-height: 1.8;
   }
 }
