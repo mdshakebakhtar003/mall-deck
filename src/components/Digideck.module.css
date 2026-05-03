@@ -1,0 +1,458 @@
+.deckContainer {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--bg-primary);
+  background-image: url('/bg_main_landing.png');
+  background-size: cover;
+  background-position: center;
+}
+
+.deckContainer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.3) 100%);
+  z-index: -3; /* behind content but above video */
+}
+
+.slidesWrapper {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.8s ease;
+  z-index: 10;
+}
+
+.slidesWrapper.pushback {
+  transform: scale(0.85);
+  filter: blur(8px) brightness(0.5);
+  pointer-events: none;
+}
+
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  will-change: transform;
+}
+
+.progressContainer {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  z-index: 100;
+}
+
+.progressDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.activeDot {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  transform: scale(1.3);
+}
+
+/* Backgrounds & Overlays */
+.bgVideo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  transform: translate(-50%, -50%);
+  z-index: -2;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.3) 100%);
+  z-index: 1;
+}
+
+/* Flash Transition */
+.flashOverlay {
+  position: absolute;
+  inset: 0;
+  background-color: white;
+  opacity: 0;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* Content Shared */
+.content {
+  position: relative;
+  text-align: center;
+  padding: 0 2rem;
+  max-width: 1200px;
+  z-index: 10;
+}
+
+.content h2 {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.8);
+}
+
+.content p {
+  font-size: 1.5rem;
+  color: var(--text-secondary);
+  font-weight: 300;
+}
+
+/* Module 1: Hero */
+.heroSlide {
+  /* Inherits from common */
+}
+
+/* Module 2: Data */
+.dataSlide {
+  background: url('/bg_data_proximity_1777609568709.png') center/cover no-repeat;
+  position: relative;
+}
+
+.dataSlide::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 1;
+}
+
+.dataGrid {
+  position: relative;
+  display: flex;
+  width: 100%;
+  max-width: 1200px;
+  padding: 2rem;
+  text-align: left;
+  z-index: 10;
+}
+
+.dataContent h2 {
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+  color: var(--accent);
+}
+
+.statBox {
+  display: flex;
+  gap: 3rem;
+  margin-top: 3rem;
+  margin-bottom: 3rem;
+}
+
+.stat h3 {
+  font-size: 3rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.stat span {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.advantageBox {
+  padding: 2rem;
+  border-left: 4px solid var(--accent);
+  background: rgba(255,255,255,0.03);
+}
+
+.advantageBox h3 {
+  font-size: 1.8rem;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+/* Module 3: Luxury */
+.luxurySlide {
+  background: url('/bg_luxury_avenue_1777609584534.png') center/cover no-repeat;
+  position: relative;
+}
+
+.luxurySlide::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 1;
+}
+
+.luxurySlide .content h2 {
+  text-shadow: none;
+}
+
+/* Module 4: Entertainment */
+.entertainmentSlide {
+  background: url('/bg_entertainment_1777609600484.png') center/cover no-repeat;
+  position: relative;
+}
+
+.cardsContainer {
+  display: flex;
+  gap: 2rem;
+  margin-top: 4rem;
+}
+
+.card {
+  flex: 1;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(10px);
+  padding: 3rem 2rem;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  border-color: var(--accent);
+}
+
+.card h3 {
+  font-size: 1.5rem;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+.card p {
+  font-size: 1rem;
+}
+
+/* Module 5: Dining */
+.diningSlide {
+  background: url('/bg_dining_flavors_1777609614318.png') center/cover no-repeat;
+  position: relative;
+}
+
+.diningSlide::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: -1;
+}
+
+@media (max-width: 768px) {
+  .content h2 {
+    font-size: 2.5rem;
+  }
+  
+  .statBox {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  
+  .cardsContainer {
+    flex-direction: column;
+  }
+}
+
+/* Module 6: Events */
+.eventsSlide {
+  background: url('/bg_global_events_1777609651742.png') center/cover no-repeat;
+  position: relative;
+}
+
+.eventsSlide::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: -1;
+}
+
+/* Progress Bar */
+.progressBarContainer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100vw;
+  height: 6px;
+  background-color: rgba(255,255,255,0.1);
+  z-index: 100;
+  cursor: pointer;
+}
+
+.progressBarFill {
+  height: 100%;
+  background-color: var(--accent);
+  transition: width 0.3s ease;
+}
+
+/* Common Layouts */
+.darkBg {
+  background-color: #000;
+}
+
+.splitSlide {
+  display: flex;
+  flex-direction: row !important;
+  justify-content: center;
+  align-items: center;
+  padding: 4rem;
+  background: url('/bg_retail_eco_1777609631409.png') center/cover no-repeat;
+  position: relative;
+}
+
+.splitSlide::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  z-index: 1;
+}
+
+.splitLeft, .splitRight {
+  position: relative;
+  flex: 1;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  z-index: 10;
+}
+
+.splitLeft h2 {
+  font-size: 3.5rem;
+  color: var(--accent);
+  margin-bottom: 1.5rem;
+}
+
+.splitLeft p {
+  font-size: 1.5rem;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+}
+
+.featureList {
+  list-style: none;
+  font-size: 1.2rem;
+  line-height: 2;
+  color: var(--text-primary);
+}
+
+.featureList li {
+  margin-bottom: 1rem;
+}
+
+.featureList strong {
+  color: var(--accent);
+}
+
+.highlightBox {
+  background: rgba(212, 175, 55, 0.1);
+  border-left: 4px solid var(--accent);
+  padding: 3rem;
+}
+
+.highlightBox h3 {
+  font-size: 2rem;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.highlightBox p {
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+
+/* Slide Specific Backgrounds */
+.waterparkSlide {
+  background: url('https://images.unsplash.com/photo-1570535352655-15a0c102a0a2?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+}
+
+.snowSlide {
+  background: url('https://images.unsplash.com/photo-1551524559-8af4e6624178?q=80&w=2026&auto=format&fit=crop') center/cover no-repeat;
+}
+
+.discoverySlide {
+  background: var(--bg-primary);
+}
+
+.liveSlide {
+  background: url('https://images.unsplash.com/photo-1540039155732-d68a1f736024?q=80&w=2069&auto=format&fit=crop') center/cover no-repeat;
+}
+
+.doohSlide {
+  background: url('https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+}
+
+.worldcupSlide {
+  background: url('/bg_world_cup_1777609668157.png') center/cover no-repeat;
+}
+
+.esgSlide {
+  background: url('/bg_esg_1777609683580.png') center/cover no-repeat;
+  position: relative;
+}
+
+.esgSlide::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 1;
+}
+
+.ctaSlide {
+  background: url('/bg_cta_join_1777609697240.png') center/cover no-repeat;
+}
+
+/* Buttons */
+.btnGroup {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+}
+
+.ctaButton {
+  padding: 1rem 3rem;
+  background-color: var(--accent);
+  color: var(--bg-primary);
+  font-size: 1.2rem;
+  font-weight: 600;
+  border-radius: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: all 0.3s ease;
+}
+
+.ctaButton:hover {
+  background-color: var(--text-primary);
+  transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+  .splitSlide {
+    flex-direction: column !important;
+    padding: 2rem;
+  }
+  .btnGroup {
+    flex-direction: column;
+  }
+}

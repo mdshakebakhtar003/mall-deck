@@ -1,0 +1,151 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(5, 5, 5, 0.6);
+  background-size: cover;
+  background-position: center;
+  backdrop-filter: blur(10px);
+  z-index: 500;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  visibility: hidden; /* Handled by GSAP autoAlpha */
+  opacity: 0;
+}
+
+.overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.5) 100%);
+  z-index: -1;
+}
+
+.bgEvents { background-image: url('/bg_menu_events.png'); }
+.bgSponsorship { background-image: url('/bg_menu_sponsorship.png'); }
+.bgLeasing { background-image: url('/bg_menu_leasing.png'); }
+.bgVenues { background-image: url('/bg_menu_venues.png'); }
+
+.closeBtn {
+  position: absolute;
+  top: 2rem;
+  right: 4rem;
+  font-size: 3rem;
+  color: var(--text-secondary);
+  transition: color 0.3s ease, transform 0.3s ease;
+  z-index: 510;
+  padding: 1rem;
+}
+
+.closeBtn:hover {
+  color: var(--text-primary);
+  transform: rotate(90deg);
+}
+
+.contentContainer {
+  width: 100%;
+  max-width: 1200px;
+  padding: 2rem 4rem;
+  color: var(--text-primary);
+  visibility: hidden;
+  opacity: 0;
+}
+
+.subContent h2 {
+  font-size: 4rem;
+  color: var(--accent);
+  margin-bottom: 3rem;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+  padding-bottom: 1rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem;
+  perspective: 1500px;
+}
+
+.card, .listItem, .venueItem {
+  background: rgba(255, 255, 255, 0.03);
+  padding: 2.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+  position: relative;
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.3s ease, box-shadow 0.5s ease;
+  transform-style: preserve-3d;
+}
+
+.card:hover, .listItem:hover, .venueItem:hover {
+  transform: translateY(-15px) rotateX(10deg) rotateY(-5deg) scale(1.05);
+  border-color: var(--accent);
+  box-shadow: -20px 30px 50px rgba(0, 0, 0, 0.8);
+  z-index: 10;
+}
+
+.card h3, .listItem h3, .venueItem h3 {
+  font-size: 1.5rem;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+  font-weight: 400;
+}
+
+.card p, .listItem p, .venueItem p {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  perspective: 1500px;
+}
+
+.splitView {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+}
+
+.cta {
+  margin-top: 4rem;
+  padding: 1rem 3rem;
+  background-color: var(--accent);
+  color: var(--bg-primary);
+  font-size: 1.2rem;
+  font-weight: 600;
+  border-radius: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: all 0.3s ease;
+}
+
+.cta:hover {
+  background-color: var(--text-primary);
+  transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+  .grid, .splitView {
+    grid-template-columns: 1fr;
+  }
+  
+  .subContent h2 {
+    font-size: 2.5rem;
+  }
+  
+  .closeBtn {
+    top: 1rem;
+    right: 1.5rem;
+    font-size: 2.5rem;
+  }
+  
+  .contentContainer {
+    padding: 2rem 1.5rem;
+  }
+}
